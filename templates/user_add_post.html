@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Micro-Moment Social Media Analysis</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f4f6f8; color: #333; }
+
+        header {
+          background: #fff;
+          padding: 18px 60px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+          position: relative;
+        }
+
+        .logo {
+          font-size: 1.6rem;
+          font-weight: 700;
+          color: #0fb9b1;
+        }
+
+        nav {
+          display: flex;
+        }
+
+        nav a {
+          margin-left: 25px;
+          text-decoration: none;
+          font-weight: 500;
+          color: #333;
+        }
+
+        nav a:hover { color: #0fb9b1; }
+
+        nav a.active {
+          color: #0fb9b1;
+          position: relative;
+          font-weight: 600;
+        }
+
+        nav a.active::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: -6px;
+          width: 100%;
+          height: 3px;
+          background: #0fb9b1;
+          border-radius: 5px;
+        }
+
+        /* Hamburger */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #0fb9b1;
+        }
+
+        .modules {
+          padding: 80px 60px;
+          text-align: center;
+        }
+
+        .modules h2 {
+          font-size: 2.3rem;
+          margin-bottom: 10px;
+        }
+
+        .modules p {
+          color: #666;
+          margin-bottom: 50px;
+        }
+
+        .cards {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 30px;
+        }
+
+        .card {
+          background: #fff;
+          border-radius: 18px;
+          padding: 35px 30px;
+          text-align: left;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        footer {
+          background: #111;
+          color: #ccc;
+          text-align: center;
+          padding: 20px;
+          font-size: 0.85rem;
+        }
+
+        /* Flash */
+        .flash-container {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+        }
+
+        .flash-message {
+            padding: 12px 25px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-weight: 500;
+            color: #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .flash-message.success { background-color: #28a745; }
+        .flash-message.danger { background-color: #dc3545; }
+
+        /* Responsive */
+        @media(max-width:768px){
+
+          header, .modules { padding: 20px; }
+
+          nav {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+          }
+
+          nav a { margin: 10px 0; }
+
+          nav.active { display: flex; }
+
+          .menu-toggle { display: block; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MicroMoment – User</div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="/user_home">Home</a>
+        <a href="/user_add_post" class="active">Add Post</a>
+        <a href="/user_post">My Posts</a>
+        <a href="/user_view_post">View Posts</a>
+        <a href="/user_view_ads">View Ads</a>
+        <a href="/">Logout</a>
+    </nav>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-container">
+    {% for category, message in messages %}
+    <div class="flash-message {{ category }}">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+
+<section class="modules" id="add-post">
+    <h2>Create a New Post</h2>
+    <p>Share your moments and help us understand your interests better</p>
+
+    <div class="cards" style="max-width: 700px; margin: auto;">
+        <div class="card">
+            <h3>Add Post</h3>
+
+            <form action="/user_add_post" method="POST" enctype="multipart/form-data">
+
+                <label>Post Description</label>
+                <textarea name="description" rows="4" required
+                          placeholder="Write something about your post..."
+                          style="width:100%; padding:12px; margin:10px 0 20px;
+                          border-radius:8px; border:1px solid #ccc;"></textarea>
+
+                <label>Hashtags</label>
+                <input type="text" name="hashtags"
+                       placeholder="#bike #travel"
+                       style="width:100%; padding:12px; margin:10px 0 20px;
+                       border-radius:8px; border:1px solid #ccc;">
+
+                <label>Upload Image / Video</label>
+                <input type="file" name="media" id="mediaInput"
+                       accept="image/*,video/*" required
+                       style="width:100%; margin:10px 0 15px;">
+
+                <div id="preview" style="margin-bottom:20px;"></div>
+
+                <button type="submit"
+                        style="background:#0fb9b1; color:#fff; border:none;
+                        padding:12px 30px; border-radius:30px;
+                        font-weight:600; cursor:pointer;">
+                    Post Now
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Micro-Moment Social Media Analysis | User
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navbar").classList.toggle("active");
+}
+
+setTimeout(() => {
+    document.querySelectorAll('.flash-message').forEach(msg => {
+        msg.style.display = "none";
+    });
+}, 4000);
+
+document.getElementById("mediaInput").addEventListener("change", function () {
+    const preview = document.getElementById("preview");
+    preview.innerHTML = "";
+
+    const file = this.files[0];
+    if (!file) return;
+
+    const fileURL = URL.createObjectURL(file);
+
+    if (file.type.startsWith("image/")) {
+        const img = document.createElement("img");
+        img.src = fileURL;
+        img.style.width = "100%";
+        img.style.borderRadius = "12px";
+        preview.appendChild(img);
+    }
+    else if (file.type.startsWith("video/")) {
+        const video = document.createElement("video");
+        video.src = fileURL;
+        video.controls = true;
+        video.style.width = "100%";
+        video.style.borderRadius = "12px";
+        preview.appendChild(video);
+    }
+});
+</script>
+
+</body>
+</html>

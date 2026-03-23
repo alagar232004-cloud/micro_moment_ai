@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Production Register</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: url('static/images/img7.webp') no-repeat center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wrapper {
+            width: 450px;
+            padding: 40px 35px;
+            background: rgba(0,0,0,0.6);
+            border-radius: 12px;
+            box-shadow: 0 0 60px rgba(0,0,0,0.8);
+        }
+
+        h2 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 5px;
+            border: 1px solid #fff;
+            background: transparent;
+            color: #fff;
+            outline: none;
+        }
+
+        .input-group input::placeholder,
+        .input-group textarea::placeholder {
+            color: #ddd;
+        }
+.input-group select {
+    color: #000;
+    background-color: #fff;
+}
+
+.input-group select option {
+    color: #000;
+}
+
+        textarea {
+            resize: none;
+            height: 70px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: #00F0DC;
+            border: none;
+            border-radius: 5px;
+            color: #000;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        .sign-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .sign-link p {
+            color: #fff;
+            font-size: 0.9em;
+        }
+
+        .sign-link a {
+            color: #00c2a7;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .sign-link a:hover {
+            text-decoration: underline;
+        }
+        .flash-container {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+}
+
+.flash-message {
+    padding: 12px 25px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    font-weight: 500;
+    color: #fff;
+    animation: fadeOut 5s forwards;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    font-size: 1em;
+}
+
+.flash-message.success {
+    background-color: #28a745;
+}
+
+.flash-message.danger {
+    background-color: #dc3545;
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { opacity: 0; }
+}
+    </style>
+</head>
+
+<body>
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-container">
+    {% for category, message in messages %}
+    <div class="flash-message {{ category }}">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+<div class="wrapper">
+    <form action="/production_register" method="post" enctype="multipart/form-data">
+        <h2>Production Registration</h2>
+
+        <div class="input-group">
+            <input type="text" name="name" placeholder="Full Name" required>
+        </div>
+
+        <div class="input-group">
+            <input type="text" name="username" placeholder="Username" required>
+        </div>
+
+        <div class="input-group">
+            <input type="text" name="contact" placeholder="Contact Number" required>
+        </div>
+
+        <div class="input-group">
+            <input type="email" name="email" placeholder="Email Address" required>
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="password" placeholder="Password" required>
+        </div>
+
+        <div class="input-group">
+            <input type="file" name="photo" accept="image/*" required>
+        </div>
+
+        <button type="submit" class="btn">Register</button>
+
+        <div class="sign-link">
+            <p>Already have an account?
+                <a href="/production_login">Login</a>
+            </p>
+        </div>
+    </form>
+</div>
+<script>
+    setTimeout(() => {
+        document.querySelectorAll('.flash-message').forEach(msg => {
+            msg.style.display = "none";
+        });
+    }, 4000);
+</script>
+</body>
+</html>

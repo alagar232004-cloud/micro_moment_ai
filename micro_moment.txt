@@ -1,0 +1,28 @@
+i'm doing one project that analysis of micro moment of social media.
+admin work is simple login and view user. user register, login, add post
+and view other post. in view others post page i want like option, i want 
+feature based on my post see , like and commennt and most time i see the project
+it recommend that product or anyother. example if i see bike realted post
+means it will show ads in my user ads page. and also it will analysis my behavior.
+and them last module production register and login and add ads.i want find which type of post they
+see and they post image,video, caption, and hashtag of that image. it recommend product based on that. 
+i want to count theyclick and view anypost, like and comment. it recommend ads related to them with production
+already added.
+
+
+ADMIN
+-login
+-view user
+
+User
+-register
+-login
+-add post(image,video)
+-view post(others)
+-behaviour analysis
+-view ads
+
+Production
+-register
+-login
+-add ads

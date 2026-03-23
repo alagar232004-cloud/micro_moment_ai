@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Micro-Moment Social Media Analysis</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f4f6f8;
+            color: #333;
+        }
+
+        .topbar {
+            background: #0fb9b1;
+            color: #fff;
+            padding: 8px 60px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        header {
+            background: #fff;
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0fb9b1;
+        }
+
+        nav {
+            display: flex;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            color: #333;
+        }
+
+        nav a:hover {
+            color: #0fb9b1;
+        }
+
+        /* Hamburger */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #0fb9b1;
+        }
+
+        .hero {
+            min-height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                        url('static/images/img3.jfif') no-repeat center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            color: #fff;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .hero-content span {
+            color: #0fb9b1;
+        }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .hero-btns a {
+            padding: 12px 26px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .btn-primary {
+            background: #0fb9b1;
+            color: #fff;
+        }
+
+        .btn-outline {
+            border: 2px solid #fff;
+            color: #fff;
+        }
+
+        .modules {
+            padding: 80px 60px;
+            text-align: center;
+        }
+
+        .modules h2 {
+            font-size: 2.3rem;
+            margin-bottom: 10px;
+        }
+
+        .modules p {
+            color: #666;
+            margin-bottom: 50px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 35px 30px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #0fb9b1;
+        }
+
+        .card ul {
+            margin-left: 18px;
+            margin-bottom: 25px;
+        }
+
+        .card ul li {
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .card a {
+            text-decoration: none;
+            color: #fff;
+            background: #0fb9b1;
+            padding: 10px 22px;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+
+        footer {
+            background: #111;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Responsive */
+        @media(max-width:768px) {
+
+            header, .topbar, .hero, .modules {
+                padding: 20px;
+            }
+
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                right: 20px;
+                background: #fff;
+                padding: 20px;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            }
+
+            nav a {
+                margin: 10px 0;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">MicroMoment</div>
+
+    <!-- Hamburger Icon -->
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="/">HOME</a>
+        <a href="/admin_login">ADMIN</a>
+        <a href="/user_login">USER</a>
+        <a href="/production_login">PRODUCTION</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Make Smart <span>Ad Planning</span><br>From Social Media Moments</h1>
+        <p>
+            Analyze user micro-moments such as views, likes, comments, and time spent
+            to understand behavior and deliver personalized product advertisements.
+        </p>
+        <div class="hero-btns">
+            <a href="/admin_login" class="btn-primary">View Modules</a>
+            <a href="/user_login" class="btn-outline">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<section class="modules" id="modules">
+    <h2>System Modules</h2>
+    <p>Role-based access for efficient social media behavior analysis</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Admin</h3>
+            <ul>
+                <li>Admin login</li>
+                <li>View registered users</li>
+                <li>Monitor user activities</li>
+            </ul>
+            <a href="/admin_login">Admin Login</a>
+        </div>
+
+        <div class="card">
+            <h3>User</h3>
+            <ul>
+                <li>User registration & login</li>
+                <li>Upload image & video posts</li>
+                <li>Like, comment & view posts</li>
+                <li>Behavior analysis</li>
+                <li>View personalized ads</li>
+            </ul>
+            <a href="/user_login">User Login</a>
+        </div>
+
+        <div class="card">
+            <h3>Production / Advertiser</h3>
+            <ul>
+                <li>Advertiser registration & login</li>
+                <li>Add product advertisements</li>
+                <li>Target interested users</li>
+            </ul>
+            <a href="/production_login">Production Login</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Micro-Moment Social Media Analysis
+</footer>
+
+<!-- Toggle Script -->
+<script>
+    function toggleMenu() {
+        document.getElementById("navbar").classList.toggle("active");
+    }
+</script>
+
+</body>
+</html>

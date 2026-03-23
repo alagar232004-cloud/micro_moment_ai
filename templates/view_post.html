@@ -1,0 +1,23 @@
+<h2>{{ post.description }}</h2>
+<p>👤 {{ post.name }}</p>
+<p>🏷️ {{ post.hashtags }}</p>
+
+{% if post.media_type == "image" %}
+<img src="{{ url_for('static', filename='uploads/' + post.media) }}" width="400">
+{% else %}
+<video controls width="400">
+    <source src="{{ url_for('static', filename='uploads/' + post.media) }}">
+</video>
+{% endif %}
+
+<hr>
+
+<h3>Comments</h3>
+{% for c in comments %}
+<p><strong>{{ c.name }}:</strong> {{ c.comment }}</p>
+{% endfor %}
+
+<form method="POST">
+    <input type="text" name="comment" placeholder="Add comment" required>
+    <button type="submit">Post</button>
+</form>
